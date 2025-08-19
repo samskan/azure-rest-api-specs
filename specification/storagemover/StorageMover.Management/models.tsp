@@ -1343,3 +1343,58 @@ model SmbMountEndpointUpdateProperties extends EndpointBaseUpdateProperties {
    */
   endpointType: "SmbMount";
 }
+
+
+/**
+ * List of Agents.
+ */
+model ConnectionList is Azure.Core.Page<Agent>;
+
+@@visibility(ConnectionList.value, Lifecycle.Read);
+/** Properties of the Connection resource. */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+model ConnectionProperties {
+  /** A description for the Connection. */
+  description?: string;
+
+  /** The connection status. */
+  connectionStatus?: ConnectionStatus;
+
+  /** The PrivateLinkServiceId for the connection. */
+  privateLinkServiceId: string;
+
+  /** List of job definitions associated with this connection. */
+  jobList?: string[];
+
+  /**
+   * The provisioning state of this resource.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: ProvisioningState;
+}
+
+/** The connection status. */
+union ConnectionStatus {
+  string,
+  /** Approved */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  Approved: "Approved",
+  /** Rejected */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  Rejected: "Rejected",
+  /** Disconnected */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  Disconnected: "Disconnected",
+  /** Pending Approval */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  PendingApproval: "Pending Approval",
+  /** Stale */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  Stale: "Stale"
+}
+
+/** Parameters for updating a Connection resource. */
+model ConnectionUpdateParameters {
+    /** The status of the Connection. */
+    connectionStatus?: ConnectionStatus;
+}
